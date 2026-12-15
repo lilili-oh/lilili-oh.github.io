@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yueming Li, an undergraduate researcher at Shenzhen Technology University working on robot learning, generative planning and world models.">
+  <title>Yueming Li · Robot Learning</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="assets/three.min.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="world.js" defer></script>
+  <script src="motion.js" defer></script>
+  <script src="missions.js" defer></script>
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/>
+      <path d="M2.7 8.4h18.6M2.7 15.6h18.6"/>
+    </symbol>
+    <symbol id="document" viewBox="0 0 24 24">
+      <path d="M14 2H5.5A1.5 1.5 0 0 0 4 3.5v17A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5V8zM14 2v6h6M8 12h8m-8 4h8"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="1.6" y="4.3" width="20.8" height="15.4" rx="1.5"/><path d="m2.2 5.3 9.8 7.6 9.8-7.6"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18 M12 3v18"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" stroke="currentColor" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="4"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7L12 2zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.2"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.2 10A9 9 0 1 1 5 18m-2-14v6h6"/></symbol>
+    <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+    <symbol id="grab" viewBox="0 0 24 24"><path d="m8 19-3-3V9l5-3m6 13 3-3V9l-5-3M10 2h4v6h-4zM9 14h6v7H9z"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m21 3-6.7 18-3-8.2L3 9.7z"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <a class="skip" href="#about"><span class="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
+  <header>
+    <div class="wrap bar">
+      <a class="wordmark" href="#about" aria-label="Yueming Li">YL<span>.</span></a>
+      <nav id="links" aria-label="Sections">
+        <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
+        <a href="#research"><span class="en">Research</span><span class="zh">研究成果</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">实践经历</span></a>
+        <a href="#education"><span class="en">Education</span><span class="zh">教育背景</span></a>
+      </nav>
+      <div class="utilities">
+      <button class="language" type="button" hidden>
+        <svg aria-hidden="true"><use href="#globe"/></svg>
+        <span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span>
+      </button>
+      <a class="action cv" href="assets/Yueming_Li_CV.pdf" target="_blank" rel="noopener"><span class="en"><span class="wide">View </span>CV</span><span class="zh">简历</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="links"><span class="sr-only"><span class="en">Menu</span><span class="zh">菜单</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="hero" aria-labelledby="name">
+      <div class="panorama" aria-hidden="true">
+        <img class="slide current" src="assets/arm.webp" alt="" fetchpriority="high">
+        <img class="slide" src="assets/plaza.webp" alt="">
+        <img class="slide" src="assets/alpine.webp" alt="">
+        <canvas id="air"></canvas>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <h1 id="name" lang="en">Yueming Li<span>.</span></h1>
+          <p class="role"><span class="en">Undergraduate Researcher</span><span class="zh">机器人学习方向本科生</span></p>
+          <p class="school"><span class="en">Shenzhen Technology University</span><span class="zh">深圳技术大学</span></p>
+          <p class="bio en">I want to build robots that can navigate crowds, cross rough terrain and use an arm to pick up and deliver objects.</p>
+          <p class="bio zh">我希望机器狗能在人群中礼让行人，穿过崎岖地形，再用机械臂抓取物品，送到需要它的人手里。</p>
+          <div class="actions">
+            <button class="launch action primary" type="button" aria-haspopup="dialog" aria-controls="demo" hidden><svg aria-hidden="true"><use href="#cube"/></svg><span class="en">Launch 3D demo</span><span class="zh">进入 3D 任务</span></button>
+            <a class="action email" href="mailto:202301510025@stumail.sztu.edu.cn" title="202301510025@stumail.sztu.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">发邮件</span></a>
+          </div>
+        </div>
+        <div class="gallery" hidden>
+          <div class="counter" aria-live="polite" aria-atomic="true"><span id="scene-title"></span><b id="number">01</b> / 03</div>
+          <button type="button" class="previous round"><svg aria-hidden="true"><use href="#next"/></svg><span class="sr-only"><span class="en">Previous scene</span><span class="zh">上一个场景</span></span></button>
+          <button type="button" class="next round"><svg aria-hidden="true"><use href="#next"/></svg><span class="sr-only"><span class="en">Next scene</span><span class="zh">下一个场景</span></span></button>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+    <section id="research" aria-labelledby="research-label">
+      <div class="section-head">
+        <h2 id="research-label"><span class="en">Selected Research</span><span class="zh">研究成果</span></h2>
+        <button class="expand-all" type="button" aria-controls="papers" hidden>
+          <span class="expand"><span class="en">Expand all</span><span class="zh">全部展开</span></span>
+          <span class="collapse"><span class="en">Collapse all</span><span class="zh">全部收起</span></span>
+          <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+        </button>
+      </div>
+      <div id="papers">
+        <details class="paper">
+          <summary>
+            <span class="drawing path" aria-hidden="true"></span>
+            <span class="paper-info">
+              <span class="meta">
+                <strong>ICONIP 2026 · <span class="en">Oral</span><span class="zh">口头报告</span></strong>
+                <span class="en">First author</span><span class="zh">第一作者</span>
+              </span>
+              <span class="paper-title" lang="en">GeoSDF-Diff: Geometry-Aware Diffusion Planning for <span class="keep">Collision-Free</span> Trajectories</span>
+            </span>
+            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+          </summary>
+          <div class="abstract">
+            <p class="en">I led the development of a diffusion planner that uses signed distance fields at multiple scales to find routes and maintain clearance from obstacles. In previously unseen, cluttered scenes, it achieved a <b>65.2% average success rate</b>, beating the diffusion baselines by 25.4–28.5 percentage points.</p>
+            <p class="zh">我主导开发了一个几何感知扩散规划器，利用多尺度有符号距离场选择路线并控制轨迹与障碍物之间的距离。在未见过的密集障碍场景中，它的<b>平均成功率达到 65.2%</b>，比扩散模型基线高出 25.4 至 28.5 个百分点。</p>
+            <p class="status"><span class="en">Accepted for oral presentation</span><span class="zh">已录用为口头报告</span> · ICONIP 2026</p>
+          </div>
+        </details>
+        <details class="paper">
+          <summary>
+            <span class="drawing agents" aria-hidden="true"></span>
+            <span class="paper-info">
+              <span class="meta"><strong>IEEE RA-L 2026</strong><span class="en">Co-first author</span><span class="zh">共同第一作者</span></span>
+              <span class="paper-title" lang="en">MAPF-World: Action World Model for Multi-Agent Path Finding</span>
+            </span>
+            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+          </summary>
+          <div class="abstract">
+            <p class="en">When multiple robots share a map, each needs to anticipate where its neighbors will move. I worked on how a fast–slow Transformer represents nearby agents’ positions and intended actions. It predicts short-term changes in each robot’s surroundings to guide its next move, even on new maps.</p>
+            <p class="zh">多台机器人共用一张地图时，每台都需要预判邻近机器人的运动。我参与设计了快慢双分支 Transformer 中的动作意图反馈机制，以及结合空间位置与智能体信息的位置编码。模型预测局部环境的短期变化，帮助机器人在新地图上独立选择下一步动作。</p>
+            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · IEEE Robotics and Automation Letters (RA-L), 2026</p>
+          </div>
+        </details>
+        <details class="paper">
+          <summary>
+            <span class="drawing flow" aria-hidden="true"></span>
+            <span class="paper-info">
+              <span class="meta"><strong>NeurIPS 2026</strong><span class="en">Third author</span><span class="zh">第三作者</span></span>
+              <span class="paper-title" lang="en">Foundation Pareto Flow Policy for Multi-Objective Reinforcement Learning</span>
+            </span>
+            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+          </summary>
+          <div class="abstract">
+            <p class="en">A user can specify a trade-off between competing objectives with numbers or in words. For FP2, I worked on aligning these two ways of expressing preferences using triplet learning. The policy uses a multimodal diffusion transformer and rectified flow to learn different behaviors from offline data.</p>
+            <p class="zh">面对相互竞争的目标，用户可以用数值或文字表达取舍。在 FP2 项目中，我参与了数值与文本偏好条件的建模，并用三元组学习对齐两种表达。策略通过多模态扩散 Transformer 和整流流，从离线数据中学习多种行为。</p>
+            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · NeurIPS 2026</p>
+          </div>
+        </details>
+        <details class="paper">
+          <summary>
+            <span class="drawing room" aria-hidden="true"></span>
+            <span class="paper-info">
+              <span class="meta"><strong>ICANN 2026</strong><span class="en">Second author</span><span class="zh">第二作者</span></span>
+              <span class="paper-title" lang="en">Sparse Latent Action World Model for Vision-Language Navigation</span>
+            </span>
+            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+          </summary>
+          <div class="abstract">
+            <p class="en">I contributed to SLAW-Nav, a model that helps a robot follow natural-language instructions using RGB images. It combines semantic features from Qwen2.5-VL with geometric features from VGGT. The robot can compare imagined outcomes of possible moves without reconstructing every frame in between.</p>
+            <p class="zh">我参与研发了 SLAW-Nav，让机器人根据自然语言指令，仅凭 RGB 图像进行导航。模型结合 Qwen2.5-VL 的语义特征和 VGGT 的几何特征，在潜在空间中预测不同动作的结果，无需逐帧重建沿途画面。</p>
+            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · ICANN 2026</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="experience" class="record" aria-labelledby="exp-label">
+      <h2 id="exp-label"><span class="en">Experience</span><span class="zh">实践经历</span></h2>
+      <article>
+        <p class="dates"><span class="en">Mar 2026 – Jul 2026</span><span class="zh">2026 年 3 月至 7 月</span></p>
+        <div>
+          <h3><span class="en">Algorithm Engineer Intern · Quadruped Robot Control</span><span class="zh">算法工程师实习生 · 四足机器人控制</span></h3>
+          <p class="org" lang="en">Shenzhen Huogou Intelligent Electronic Technology Co., Ltd.</p>
+          <p class="en">I implemented PPO and PPO-AMP to train a quadruped to climb stairs, traverse slopes and perform handstands and flips. I tested the policies in simulation and on a physical robot.</p>
+          <p class="zh">我实现了 PPO 和 PPO-AMP 算法，训练四足机器人上下楼梯、通过坡道，并完成倒立、后空翻和侧空翻。随后在仿真环境和真实机器人上验证了这些控制策略。</p>
+        </div>
+      </article>
+      <article>
+        <p class="dates"><span class="en">Apr 2025 – Jun 2025</span><span class="zh">2025 年 4 月至 6 月</span></p>
+        <div>
+          <h3><span class="en">Voice-Controlled Navigation · DeepRobotics Lite3</span><span class="zh">语音控制导航 · 云深处 Lite3</span></h3>
+          <p class="org"><span class="en">HDC 2025 Embodied Intelligence Forum Exhibit</span><span class="zh">HDC 2025 具身智能论坛展项</span></p>
+          <p class="en">I developed motion algorithms that let a Lite3 quadruped navigate by voice command and tested the demonstration on the robot.</p>
+          <p class="zh">我设计了运动算法，让 Lite3 四足机器人根据语音指令导航并与环境交互，完成了演示系统的实机部署测试。</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="education" class="record" aria-labelledby="edu-label">
+      <h2 id="edu-label"><span class="en">Education</span><span class="zh">教育背景</span></h2>
+      <article>
+        <p class="dates"><span class="en">Sep 2023 – Jun 2027</span><span class="zh">2023 年 9 月至 2027 年 6 月</span></p>
+        <div>
+          <h3><span class="en">Shenzhen Technology University</span><span class="zh">深圳技术大学</span></h3>
+          <p><span class="en">B.Eng. in Computer Science and Technology, expected June 2027</span><span class="zh">计算机科学与技术专业，预计 2027 年 6 月获工学学士学位</span></p>
+          <p><span class="en">OpenHarmony Elite Class · Sep 2024 – Jun 2026</span><span class="zh">OpenHarmony 精英班 · 2024 年 9 月至 2026 年 6 月</span></p>
+        </div>
+      </article>
+      <div class="supplement">
+        <details>
+          <summary><span class="en">Technical Skills</span><span class="zh">专业技能</span><svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+          <dl>
+            <dt><span class="en">Robotics software</span><span class="zh">机器人软件</span></dt>
+            <dd>PyTorch, ROS 2</dd>
+            <dt><span class="en">Generative models</span><span class="zh">生成模型</span></dt>
+            <dd><span class="en">Diffusion models, rectified flow, DiT-X and multimodal diffusion transformers</span><span class="zh">扩散模型、整流流、DiT-X、多模态扩散 Transformer</span></dd>
+            <dt><span class="en">Learning and planning</span><span class="zh">学习与规划</span></dt>
+            <dd><span class="en">PPO, PPO-AMP, motion planning, world models, multi-agent path finding and preference-conditioned policies</span><span class="zh">PPO、PPO-AMP、运动规划、世界模型、多智能体寻路、偏好条件策略</span></dd>
+            <dt><span class="en">Embodied systems</span><span class="zh">具身系统</span></dt>
+            <dd><span class="en">Quadruped locomotion, vision-language navigation, simulation, hardware deployment and real-robot testing</span><span class="zh">四足机器人运动控制、视觉语言导航、仿真测试、硬件部署与实机验证</span></dd>
+          </dl>
+        </details>
+        <details>
+          <summary><span class="en">Academic Service</span><span class="zh">学术服务</span><svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+          <p class="en">Reviewer or subreviewer for NeurIPS 2026, IEEE Robotics and Automation Letters (RA-L) and ICONIP 2026.</p>
+          <p class="zh">为 NeurIPS 2026、IEEE Robotics and Automation Letters（RA-L）和 ICONIP 2026 担任审稿人或协审人。</p>
+        </details>
+        <details>
+          <summary><span class="en">Certifications</span><span class="zh">专业认证</span><svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+          <p class="en">OpenHarmony Junior Engineer · Gauss Database Junior Engineer</p>
+          <p class="zh">OpenHarmony 初级工程师 · Gauss 数据库初级工程师</p>
+        </details>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© Yueming Li</span><small><span class="en">AI-generated scenes and illustrations · Interactive simulations</span><span class="zh">场景与配图由 AI 生成 · 任务为交互仿真</span></small>
+    <a href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+
+
+  <img src="assets/worlds.webp" alt="" id="horizons" hidden>
+  <dialog id="demo" aria-label="Interactive robot simulations">
+    <div class="sim-head">
+      <span class="wordmark" aria-hidden="true">YL<span>.</span></span>
+      <div class="tabs">
+        <button type="button" data-scene="0" aria-pressed="false"><span class="en">Pick &amp; place</span><span class="zh">机械臂抓放</span></button>
+        <button type="button" data-scene="1" aria-pressed="false"><span class="en">Plaza delivery</span><span class="zh">人群递送</span></button>
+        <button type="button" data-scene="2" aria-pressed="false"><span class="en">Trail inspection</span><span class="zh">山地巡检</span></button>
+        <button type="button" data-scene="3" aria-pressed="false"><span class="en">Path planning</span><span class="zh">路径规划</span></button>
+      </div>
+      <button class="close" type="button" autofocus><svg aria-hidden="true"><use href="#x"/></svg><span class="sr-only"><span class="en">Close</span><span class="zh">关闭</span></span></button>
+    </div>
+    <div class="sim" hidden>
+      <div class="viewport">
+        <canvas tabindex="0" id="stage"></canvas>
+        <div class="objective hud" role="status"><strong></strong><span></span></div>
+        <canvas id="radar" class="hud" width="260" height="260"></canvas>
+        <div id="arm" class="hud">
+          <strong><span class="en">Arm controls</span><span class="zh">机械臂控制</span></strong>
+          <label><span class="en">Rotate</span><span class="zh">旋转</span><input type="range" min="-180" max="180" step="1" id="yaw"><output for="yaw"></output></label>
+          <label><span class="en">Reach</span><span class="zh">伸展</span><input type="range" min="48" max="115" step="1" id="reach"><output for="reach"></output></label>
+          <label><span class="en">Height</span><span class="zh">高度</span><input type="range" min="43" max="109" step="1" id="lift"><output for="lift"></output></label>
+          <div class="arm-actions"><button type="button" class="align"><svg aria-hidden="true"><use href="#aim"/></svg><span class="en">Align</span><span class="zh">对准</span></button><button class="grip" type="button"><svg aria-hidden="true"><use href="#grab"/></svg><span></span></button></div>
+        </div>
+        <div class="stick" aria-hidden="true"><i></i></div>
+        <div class="views">
+          <button type="button" class="camera hud"><svg aria-hidden="true"><use href="#camera"/></svg><span></span></button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="guide">
+          <div class="desktop-tip"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="en">Move</span><span class="zh">移动</span></div>
+          <div class="desktop-tip"><span class="en">Drag to look around</span><span class="zh">拖动转动视角</span></div>
+          <div class="desktop-tip"><span class="en">Click to move</span><span class="zh">点击地面前往</span></div>
+          <div class="touch-tip"><span class="en">Drag to look · Tap to move</span><span class="zh">拖动看四周 · 点地面前往</span></div>
+        </div>
+        <button type="button" class="action restart"><svg aria-hidden="true"><use href="#reset"/></svg><span class="en">Reset</span><span class="zh">重置</span></button>
+        <button type="button" class="action primary auto"><svg aria-hidden="true"><use href="#pointer"/></svg><span></span></button>
+      </div>
+    </div>
+    <div id="planner" hidden>
+      <p id="unsupported" hidden><span class="en">3D requires WebGL 2. You can still edit and run routes on the map.</span><span class="zh">3D 场景需要 WebGL 2 支持。你仍可在地图上规划和演示路线。</span></p>
+      <p id="instructions"><span class="en">Drag a block to reroute. Tap an empty spot to move the goal.</span><span class="zh">拖动障碍物，或点击空白处移动终点，路线会随之更新。</span></p>
+      <p id="key-tips" class="sr-only"><span class="en">Use Tab to select an obstacle or the flag. Use the arrow keys to move it.</span><span class="zh">使用 Tab 键选择障碍物或旗帜，再用方向键移动。</span></p>
+      <svg id="map" viewBox="0 0 720 288" aria-describedby="key-tips" role="group">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#dedede" stroke-width="1.25"/></pattern>
+          <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#f2f2f2" stroke="none"/>
+            <path d="M-1 1 1-1M0 10 10 0M9 11 11 9" stroke="#bfbfbf" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="720" height="288" fill="url(#grid)" stroke="none"/>
+        <g id="blocks" fill="url(#hatch)" stroke="#242424" stroke-width="1.6"></g>
+        <path id="route" fill="none" stroke="#fc6406" stroke-linejoin="round" stroke-width="4"/>
+        <g id="flag" class="movable" role="group" tabindex="0" aria-describedby="key-tips">
+          <rect x="-28" y="-44" width="62" height="68" stroke="none" fill="transparent"/>
+          <path d="M0 0v-33l22 9-22 9" stroke="#f85d00" fill="#fc6406" stroke-width="3"/>
+          <circle r="6" fill="#f85d00" stroke="none"/>
+        </g>
+        <g id="robot" stroke="white" stroke-width="2">
+          <circle r="14" fill="#161616"/>
+          <path d="M-3.5-6 7 0-3.5 6Z" fill="white" stroke="none"/>
+        </g>
+      </svg>
+      <div class="demo-control">
+        <button type="button" class="action primary run">
+          <svg aria-hidden="true"><use href="#play"/></svg>
+          <span class="run-label"></span>
+        </button>
+        <button type="button" class="action reset">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.2 10A9 9 0 1 1 5 18m-2-14v6h6"/></svg>
+          <span class="en">Reset</span><span class="zh">重置</span>
+        </button>
+        <p role="status" aria-live="polite"></p>
+      </div>
+      <p class="disclaimer"><span class="en">This A* demo illustrates path planning. It runs independently of the experiments in my papers.</span><span class="zh">本演示使用 A* 算法，仅用于解释路径规划原理。论文中的实验结果请见研究成果。</span></p>
+
+    </div>
+  </dialog>
+</body>
+</html>
