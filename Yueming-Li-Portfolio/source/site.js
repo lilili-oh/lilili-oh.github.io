@@ -79,6 +79,41 @@ expand.addEventListener('click', () => {
 papers.forEach(paper => paper.addEventListener('toggle', reflectPapers));
 reflectPapers();
 
+const viewer = document.querySelector('#figure-viewer');
+const stage = viewer.querySelector('.figure-stage');
+const image = stage.querySelector('img');
+const zoom = viewer.querySelector('.zoom');
+const control = document.querySelector('#figure-control').content.firstElementChild;
+for (const figure of document.querySelectorAll('.paper figure')) {
+  const source = figure.querySelector('img');
+  const caption = figure.querySelector('figcaption');
+  const button = control.cloneNode(true);
+  button.setAttribute('aria-describedby', caption.id);
+  button.addEventListener('click', () => {
+    viewer.querySelector('#figure-title').textContent = caption.innerText;
+    image.src = source.src;
+    image.alt = source.alt;
+    zoom.setAttribute('aria-pressed', 'false');
+    viewer.showModal();
+  });
+  figure.append(button);
+}
+
+function toggleZoom(event) {
+  const enlarge = zoom.getAttribute('aria-pressed') === 'false';
+  // Keep the tapped part of a wide diagram in view at its original size.
+  const x = event.target === image ? event.offsetX / image.clientWidth : .5;
+  const y = event.target === image ? event.offsetY / image.clientHeight : .5;
+  zoom.setAttribute('aria-pressed', String(enlarge));
+  if (enlarge) {
+    stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
+    stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
+  }
+}
+zoom.addEventListener('click', toggleZoom);
+image.addEventListener('click', toggleZoom);
+stage.addEventListener('click', event => { if (event.target === stage) viewer.close(); });
+
 function markSection() {
   header.classList.toggle("solid",scrollY > 18);
   const line = header.offsetHeight + 58;
@@ -130,6 +165,6 @@ function weather(t) {
 function wake(){if(!frame)frame=requestAnimationFrame(weather)}
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake()}).observe(air);
 document.addEventListener('visibilitychange',wake);
-document.querySelector('dialog').addEventListener('close',wake);
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close',wake));
 motion.addEventListener?.('change',wake);
 })();

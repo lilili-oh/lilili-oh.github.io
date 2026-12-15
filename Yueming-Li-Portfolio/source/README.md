@@ -33,7 +33,18 @@ Windows 安装 Python 后可把命令中的 `python3` 换成 `py`。在源码目
 
 三维场景使用 WebGL 2。在图形处理能力较弱的设备上会降低渲染分辨率或省略反射。不支持 WebGL 2 时仍可使用二维 A* 地图和简历页面。
 
-网页按场景地面高度、关节长度、目标距离和障碍物位置计算动作。路径由 A* 搜索和直线可达性检查生成，行人为预设的动态角色，机器人遇到行人会减速让行。腿和机械臂用逆运动学驱动，夹爪根据位置判断抓取。碰撞、步态和接触力均有简化。首页场景图与研究配图由 AI 生成，浏览器中的三维模型实时绘制。所有交互任务均用于说明研究兴趣，不能作为实机演示、控制程序或论文实验结果。
+网页按场景地面高度、关节长度、目标距离和障碍物位置计算动作。路径由 A* 搜索和直线可达性检查生成，行人为预设的动态角色，机器人遇到行人会减速让行。腿和机械臂用逆运动学驱动，夹爪根据位置判断抓取。碰撞、步态和接触力均有简化。首页场景图由 AI 生成，浏览器中的三维模型实时绘制。所有交互任务均用于说明研究兴趣，不能作为实机演示、控制程序或论文实验结果。
+
+## 研究配图
+
+点击框架图可查看大图，再点图中感兴趣的位置可按原始尺寸查看细节。按 Esc 或点击关闭按钮返回。点击论文标题可以单独展开摘要。
+
+| 论文 | 配图来源 | 文件 |
+| --- | --- | --- |
+| GeoSDF-Diff | 图 1，整体框架 | `geosdf-diff.webp` |
+| MAPF-World | 图 2，快慢双分支架构 | `mapf-world.webp` |
+| Foundation Pareto Flow Policy | 图 3，FP2 网络架构 | `fp2.webp` |
+| Sparse Latent Action World Model for Vision-Language Navigation | 匿名稿图 1，SLAW 导航框架 | `slaw-nav.webp` |
 
 ## 维护
 
@@ -45,7 +56,8 @@ Windows 安装 Python 后可把命令中的 `python3` 换成 `py`。在源码目
 | `motion.js`、`missions.js` | 寻路、步态、任务判定、相机、触控和界面 |
 | `planner.js` | 交互式二维路径规划 |
 | `assets/Yueming_Li_CV.pdf` | 已去掉手机号的英文简历。更新前请检查个人信息。 |
-| `assets/*.webp` | 三张首页图、远景和研究缩略图 |
+| `assets/*.webp` | 三张首页图和远景 |
+| `assets/figures/*.webp` | 论文框架图。换图时同步更新 `index.html` 中的图片宽高、替代文本和图注。 |
 | `assets/fonts/` | 本地 DM Sans 字体及 SIL OFL 授权 |
 | `assets/three.min.js` | Three.js 0.180.0 和所用扩展的本地构建。MIT 授权见 `assets/THREE-LICENSE.txt`。 |
 

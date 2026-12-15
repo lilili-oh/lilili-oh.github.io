@@ -29,6 +29,8 @@
     </symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18 M12 3v18"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+    <symbol id="enlarge" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" stroke="currentColor" fill="currentColor"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="4"/></symbol>
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7L12 2zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
@@ -111,69 +113,101 @@
         </button>
       </div>
       <div id="papers">
-        <details class="paper">
-          <summary>
-            <span class="drawing path" aria-hidden="true"></span>
-            <span class="paper-info">
-              <span class="meta">
-                <strong>ICONIP 2026 · <span class="en">Oral</span><span class="zh">口头报告</span></strong>
-                <span class="en">First author</span><span class="zh">第一作者</span>
+        <article class="paper">
+          <figure>
+            <img src="assets/figures/geosdf-diff.webp" width="2560" height="895" loading="lazy" lang="en"
+                 alt="Global map, task and local signed distance features guide a DiT-X denoiser to generate a trajectory.">
+            <figcaption id="geosdf-caption">
+              <span class="en">Fig. 1 · GeoSDF-Diff architecture</span><span class="zh">图 1 · GeoSDF-Diff 整体框架</span>
+            </figcaption>
+          </figure>
+          <details>
+            <summary>
+              <span class="paper-info">
+                <span class="meta">
+                  <strong>ICONIP 2026 · <span class="en">Oral</span><span class="zh">口头报告</span></strong>
+                  <span class="en">First author</span><span class="zh">第一作者</span>
+                </span>
+                <span class="paper-title" lang="en">GeoSDF-Diff: Geometry-Aware Diffusion Planning for <span class="keep">Collision-Free</span> Trajectories</span>
               </span>
-              <span class="paper-title" lang="en">GeoSDF-Diff: Geometry-Aware Diffusion Planning for <span class="keep">Collision-Free</span> Trajectories</span>
-            </span>
-            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
-          </summary>
-          <div class="abstract">
-            <p class="en">I led the development of a diffusion planner that uses signed distance fields at multiple scales to find routes and maintain clearance from obstacles. In previously unseen, cluttered scenes, it achieved a <b>65.2% average success rate</b>, beating the diffusion baselines by 25.4–28.5 percentage points.</p>
-            <p class="zh">我主导开发了一个几何感知扩散规划器，利用多尺度有符号距离场选择路线并控制轨迹与障碍物之间的距离。在未见过的密集障碍场景中，它的<b>平均成功率达到 65.2%</b>，比扩散模型基线高出 25.4 至 28.5 个百分点。</p>
-            <p class="status"><span class="en">Accepted for oral presentation</span><span class="zh">已录用为口头报告</span> · ICONIP 2026</p>
-          </div>
-        </details>
-        <details class="paper">
-          <summary>
-            <span class="drawing agents" aria-hidden="true"></span>
-            <span class="paper-info">
-              <span class="meta"><strong>IEEE RA-L 2026</strong><span class="en">Co-first author</span><span class="zh">共同第一作者</span></span>
-              <span class="paper-title" lang="en">MAPF-World: Action World Model for Multi-Agent Path Finding</span>
-            </span>
-            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
-          </summary>
-          <div class="abstract">
-            <p class="en">When multiple robots share a map, each needs to anticipate where its neighbors will move. I worked on how a fast–slow Transformer represents nearby agents’ positions and intended actions. It predicts short-term changes in each robot’s surroundings to guide its next move, even on new maps.</p>
-            <p class="zh">多台机器人共用一张地图时，每台都需要预判邻近机器人的运动。我参与设计了快慢双分支 Transformer 中的动作意图反馈机制，以及结合空间位置与智能体信息的位置编码。模型预测局部环境的短期变化，帮助机器人在新地图上独立选择下一步动作。</p>
-            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · IEEE Robotics and Automation Letters (RA-L), 2026</p>
-          </div>
-        </details>
-        <details class="paper">
-          <summary>
-            <span class="drawing flow" aria-hidden="true"></span>
-            <span class="paper-info">
-              <span class="meta"><strong>NeurIPS 2026</strong><span class="en">Third author</span><span class="zh">第三作者</span></span>
-              <span class="paper-title" lang="en">Foundation Pareto Flow Policy for Multi-Objective Reinforcement Learning</span>
-            </span>
-            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
-          </summary>
-          <div class="abstract">
-            <p class="en">A user can specify a trade-off between competing objectives with numbers or in words. For FP2, I worked on aligning these two ways of expressing preferences using triplet learning. The policy uses a multimodal diffusion transformer and rectified flow to learn different behaviors from offline data.</p>
-            <p class="zh">面对相互竞争的目标，用户可以用数值或文字表达取舍。在 FP2 项目中，我参与了数值与文本偏好条件的建模，并用三元组学习对齐两种表达。策略通过多模态扩散 Transformer 和整流流，从离线数据中学习多种行为。</p>
-            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · NeurIPS 2026</p>
-          </div>
-        </details>
-        <details class="paper">
-          <summary>
-            <span class="drawing room" aria-hidden="true"></span>
-            <span class="paper-info">
-              <span class="meta"><strong>ICANN 2026</strong><span class="en">Second author</span><span class="zh">第二作者</span></span>
-              <span class="paper-title" lang="en">Sparse Latent Action World Model for Vision-Language Navigation</span>
-            </span>
-            <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
-          </summary>
-          <div class="abstract">
-            <p class="en">I contributed to SLAW-Nav, a model that helps a robot follow natural-language instructions using RGB images. It combines semantic features from Qwen2.5-VL with geometric features from VGGT. The robot can compare imagined outcomes of possible moves without reconstructing every frame in between.</p>
-            <p class="zh">我参与研发了 SLAW-Nav，让机器人根据自然语言指令，仅凭 RGB 图像进行导航。模型结合 Qwen2.5-VL 的语义特征和 VGGT 的几何特征，在潜在空间中预测不同动作的结果，无需逐帧重建沿途画面。</p>
-            <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · ICANN 2026</p>
-          </div>
-        </details>
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+            </summary>
+            <div class="abstract">
+              <p class="en">I led the development of a diffusion planner that uses signed distance fields at multiple scales to find routes and maintain clearance from obstacles. In previously unseen, cluttered scenes, it achieved a <b>65.2% average success rate</b>, beating the diffusion baselines by 25.4–28.5 percentage points.</p>
+              <p class="zh">我主导开发了一个几何感知扩散规划器，利用多尺度有符号距离场选择路线并控制轨迹与障碍物之间的距离。在未见过的密集障碍场景中，它的<b>平均成功率达到 65.2%</b>，比扩散模型基线高出 25.4 至 28.5 个百分点。</p>
+              <p class="status"><span class="en">Accepted for oral presentation</span><span class="zh">已录用为口头报告</span> · ICONIP 2026</p>
+            </div>
+          </details>
+        </article>
+        <article class="paper">
+          <figure>
+            <img src="assets/figures/mapf-world.webp" width="2560" height="1018" loading="lazy" lang="en"
+                 alt="MAPF-World shares an encoder between a fast action decoder and a slow world decoder.">
+            <figcaption id="mapf-caption">
+              <span class="en">Fig. 2 · MAPF-World fast and slow branches</span><span class="zh">图 2 · MAPF-World 快慢双分支架构</span>
+            </figcaption>
+          </figure>
+          <details>
+            <summary>
+              <span class="paper-info">
+                <span class="meta"><strong>IEEE RA-L 2026</strong><span class="en">Co-first author</span><span class="zh">共同第一作者</span></span>
+                <span class="paper-title" lang="en">MAPF-World: Action World Model for Multi-Agent Path Finding</span>
+              </span>
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+            </summary>
+            <div class="abstract">
+              <p class="en">When multiple robots share a map, each needs to anticipate where its neighbors will move. I worked on how a fast–slow Transformer represents nearby agents’ positions and intended actions. It predicts short-term changes in each robot’s surroundings to guide its next move, even on new maps.</p>
+              <p class="zh">多台机器人共用一张地图时，每台都需要预判邻近机器人的运动。我参与设计了快慢双分支 Transformer 中的动作意图反馈机制，以及结合空间位置与智能体信息的位置编码。模型预测局部环境的短期变化，帮助机器人在新地图上独立选择下一步动作。</p>
+              <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · IEEE Robotics and Automation Letters (RA-L), 2026</p>
+            </div>
+          </details>
+        </article>
+        <article class="paper">
+          <figure>
+            <img src="assets/figures/fp2.webp" width="2560" height="1491" loading="lazy" lang="en"
+                 alt="FP2 combines numerical preferences and text guidance with a multimodal diffusion transformer and flow matching.">
+            <figcaption id="fp2-caption">
+              <span class="en">Fig. 3 · FP2 network architecture</span><span class="zh">图 3 · FP2 网络架构</span>
+            </figcaption>
+          </figure>
+          <details>
+            <summary>
+              <span class="paper-info">
+                <span class="meta"><strong>NeurIPS 2026</strong><span class="en">Third author</span><span class="zh">第三作者</span></span>
+                <span class="paper-title" lang="en">Foundation Pareto Flow Policy for Multi-Objective Reinforcement Learning</span>
+              </span>
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+            </summary>
+            <div class="abstract">
+              <p class="en">A user can specify a trade-off between competing objectives with numbers or in words. For FP2, I worked on aligning these two ways of expressing preferences using triplet learning. The policy uses a multimodal diffusion transformer and rectified flow to learn different behaviors from offline data.</p>
+              <p class="zh">面对相互竞争的目标，用户可以用数值或文字表达取舍。在 FP2 项目中，我参与了数值与文本偏好条件的建模，并用三元组学习对齐两种表达。策略通过多模态扩散 Transformer 和整流流，从离线数据中学习多种行为。</p>
+              <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · NeurIPS 2026</p>
+            </div>
+          </details>
+        </article>
+        <article class="paper">
+          <figure>
+            <img src="assets/figures/slaw-nav.webp" width="1510" height="613" loading="lazy" lang="en"
+                 alt="Semantic and geometric encoders feed a sparse latent world model that predicts outcomes of possible navigation actions.">
+            <figcaption id="slaw-caption">
+              <span class="en">Fig. 1 · SLAW navigation framework</span><span class="zh">图 1 · SLAW 导航框架</span>
+            </figcaption>
+          </figure>
+          <details>
+            <summary>
+              <span class="paper-info">
+                <span class="meta"><strong>ICANN 2026</strong><span class="en">Second author</span><span class="zh">第二作者</span></span>
+                <span class="paper-title" lang="en">Sparse Latent Action World Model for Vision-Language Navigation</span>
+              </span>
+              <svg class="indicator" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg>
+            </summary>
+            <div class="abstract">
+              <p class="en">I contributed to SLAW-Nav, a model that helps a robot follow natural-language instructions using RGB images. It combines semantic features from Qwen2.5-VL with geometric features from VGGT. The robot can compare imagined outcomes of possible moves without reconstructing every frame in between.</p>
+              <p class="zh">我参与研发了 SLAW-Nav，让机器人根据自然语言指令，仅凭 RGB 图像进行导航。模型结合 Qwen2.5-VL 的语义特征和 VGGT 的几何特征，在潜在空间中预测不同动作的结果，无需逐帧重建沿途画面。</p>
+              <p class="status"><span class="en">Accepted</span><span class="zh">已录用</span> · ICANN 2026</p>
+            </div>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -238,7 +272,7 @@
     </div>
   </main>
   <footer class="wrap">
-    <span>© Yueming Li</span><small><span class="en">AI-generated scenes and illustrations · Interactive simulations</span><span class="zh">场景与配图由 AI 生成 · 任务为交互仿真</span></small>
+    <span>© Yueming Li</span><small><span class="en">AI-generated scenes · Research figures from the papers</span><span class="zh">场景由 AI 生成 · 研究配图取自论文</span></small>
     <a href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
   </footer>
 
@@ -322,6 +356,27 @@
       <p class="disclaimer"><span class="en">This A* demo illustrates path planning. It runs independently of the experiments in my papers.</span><span class="zh">本演示使用 A* 算法，仅用于解释路径规划原理。论文中的实验结果请见研究成果。</span></p>
 
     </div>
+  </dialog>
+
+  <template id="figure-control">
+    <button type="button" aria-haspopup="dialog" aria-controls="figure-viewer">
+      <span class="sr-only"><span class="en">Enlarge figure</span><span class="zh">查看大图</span></span>
+      <svg aria-hidden="true"><use href="#enlarge"/></svg>
+    </button>
+  </template>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <form method="dialog">
+      <strong id="figure-title"></strong>
+      <button class="zoom" type="button" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#zoom"/><path d="M10.5 7.5v6"/></svg>
+        <span class="sr-only"><span class="en">Actual size</span><span class="zh">原始尺寸</span></span>
+      </button>
+      <button type="submit" autofocus>
+        <svg aria-hidden="true"><use href="#x"/></svg>
+        <span class="sr-only"><span class="en">Close</span><span class="zh">关闭</span></span>
+      </button>
+    </form>
+    <div class="figure-stage" tabindex="0"><img alt="" lang="en"></div>
   </dialog>
 </body>
 </html>
